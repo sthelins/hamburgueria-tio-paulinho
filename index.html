@@ -1,0 +1,849 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Hamburgueria Tio Paulinho — Cardápio</title>
+<meta name="description" content="Burger de rua, carinho de família. Peça pelo WhatsApp." />
+<meta name="theme-color" content="#1C1410" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..900,30..100;1,9..144,300..900,30..100&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+<link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%23A02C2C'/><text x='50%25' y='58%25' text-anchor='middle' font-size='38' font-family='serif' font-weight='700' fill='%23F5EFE3'>P</text></svg>" />
+
+<style>
+  /* ---------- tokens ---------- */
+  :root{
+    --bg:        #F5EFE3;
+    --bg-soft:   #EFE5D1;
+    --paper:     #FBF6EB;
+    --ink:       #1C1410;
+    --ink-soft:  #3A2B22;
+    --muted:     #7A6A5E;
+    --line:      #D9C9A8;
+    --burgundy:  #A02C2C;
+    --burgundy-d:#7A1F1F;
+    --mustard:   #D4A574;
+    --mustard-d: #B6884F;
+    --green:     #25D366;
+    --green-d:   #128C7E;
+    --radius:    14px;
+    --maxw:      1100px;
+    --serif:     "Fraunces", "Times New Roman", serif;
+    --sans:      "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    --shadow:    0 1px 0 rgba(28,20,16,.04), 0 10px 30px -12px rgba(28,20,16,.18);
+  }
+
+  /* ---------- reset ---------- */
+  *,*::before,*::after{ box-sizing:border-box }
+  html,body{ margin:0; padding:0 }
+  html{ scroll-behavior:smooth }
+  body{
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  img,svg{ display:block; max-width:100% }
+  a{ color:inherit; text-decoration:none }
+  button{ font: inherit; cursor:pointer }
+
+  /* paper grain overlay */
+  body::before{
+    content:"";
+    position: fixed; inset: 0;
+    pointer-events: none;
+    opacity: .35;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.42  0 0 0 0 0.32  0 0 0 0 0.24  0 0 0 0.12 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    z-index: 1;
+  }
+
+  .wrap{ max-width: var(--maxw); margin: 0 auto; padding: 0 24px; position: relative; z-index: 2 }
+
+  /* ---------- header ---------- */
+  header.site{
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    background: rgba(245, 239, 227, 0.82);
+    border-bottom: 1px solid transparent;
+    transition: border-color .2s ease, background .2s ease;
+  }
+  header.site.scrolled{
+    border-bottom-color: var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 14px 0;
+  }
+  .brand{
+    display:flex; align-items:center; gap:10px;
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: -0.01em;
+  }
+  .brand .logo{
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #C13737, var(--burgundy) 55%, var(--burgundy-d));
+    color: var(--paper);
+    display:grid; place-items:center;
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 700;
+    font-size: 22px;
+    box-shadow: inset 0 -4px 8px rgba(0,0,0,.25), 0 2px 0 rgba(0,0,0,.08);
+  }
+  .brand small{
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display:block;
+    margin-top: -2px;
+  }
+  nav.menu{
+    display:flex; gap: 22px; align-items:center;
+  }
+  nav.menu a{
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    transition: color .2s;
+  }
+  nav.menu a:hover{ color: var(--burgundy) }
+  .btn-wpp{
+    display:inline-flex; align-items:center; gap: 8px;
+    background: var(--green);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 14px;
+    border: none;
+    box-shadow: 0 6px 14px -4px rgba(37,211,102,.5);
+    transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .btn-wpp:hover{ transform: translateY(-1px); background: var(--green-d); box-shadow: 0 10px 22px -6px rgba(37,211,102,.55) }
+  .btn-wpp svg{ width: 16px; height: 16px }
+  @media (max-width: 720px){
+    nav.menu a:not(.btn-wpp){ display:none }
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding: 72px 0 48px;
+    text-align: center;
+    position: relative;
+  }
+  .kicker{
+    display:inline-flex; align-items:center; gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--burgundy);
+  }
+  .kicker::before, .kicker::after{
+    content:""; width: 28px; height: 1px; background: var(--burgundy); opacity:.5;
+  }
+  .hero h1{
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(44px, 8vw, 92px);
+    line-height: .98;
+    letter-spacing: -0.025em;
+    margin: 18px 0 14px;
+    color: var(--ink);
+    font-variation-settings: "SOFT" 50, "opsz" 144;
+  }
+  .hero h1 em{
+    font-style: italic;
+    color: var(--burgundy);
+    font-weight: 500;
+  }
+  .hero p.lead{
+    font-size: clamp(17px, 2.1vw, 21px);
+    color: var(--ink-soft);
+    max-width: 560px;
+    margin: 0 auto;
+  }
+  .hero .stars{
+    margin: 22px auto 0;
+    color: var(--mustard-d);
+    letter-spacing: 4px;
+    font-size: 14px;
+  }
+  .hero .divider{
+    margin: 54px auto 0;
+    width: 100%;
+    display:flex; align-items:center; justify-content:center; gap:14px;
+    color: var(--mustard-d);
+  }
+  .hero .divider::before, .hero .divider::after{
+    content:""; flex:1; height:1px; background: linear-gradient(to right, transparent, var(--line), transparent);
+  }
+
+  /* ---------- sections ---------- */
+  section.cat{
+    padding: 56px 0 32px;
+    scroll-margin-top: 80px;
+  }
+  .cat-head{
+    display:flex; align-items: flex-end; justify-content: space-between; gap: 24px;
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+    border-bottom: 1px solid var(--line);
+  }
+  .cat-head h2{
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(32px, 5vw, 52px);
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin: 0;
+  }
+  .cat-head h2 .num{
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 0.5em;
+    color: var(--mustard-d);
+    vertical-align: super;
+    margin-right: 6px;
+  }
+  .cat-head .cat-ill{
+    width: 72px; height: 72px;
+    flex-shrink: 0;
+    color: var(--burgundy);
+  }
+  @media (max-width: 560px){
+    .cat-head .cat-ill{ width: 54px; height: 54px }
+  }
+
+  .items{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px 48px;
+  }
+  @media (max-width: 760px){
+    .items{ grid-template-columns: 1fr; gap: 22px }
+  }
+
+  .item{
+    display: block;
+    padding-bottom: 22px;
+  }
+  .item .row{
+    display: flex; align-items: baseline; gap: 10px;
+  }
+  .item .name{
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 22px;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    flex-shrink: 0;
+  }
+  .item .dots{
+    flex: 1;
+    border-bottom: 2px dotted var(--line);
+    transform: translateY(-6px);
+    min-width: 20px;
+  }
+  .item .price{
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 20px;
+    color: var(--burgundy);
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+  }
+  .item .price small{
+    font-size: 0.7em;
+    font-weight: 500;
+    color: var(--burgundy);
+    margin-right: 2px;
+    opacity: .75;
+  }
+  .item .desc{
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.55;
+    max-width: 42ch;
+  }
+  .item .tag{
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--mustard-d);
+    padding: 3px 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--paper);
+  }
+  .item .tag.hot{ color: var(--burgundy); border-color: rgba(160,44,44,.3); background: rgba(160,44,44,.05) }
+  .item .tag.new{ color: var(--green-d); border-color: rgba(18,140,126,.3); background: rgba(18,140,126,.05) }
+
+  /* ---------- how to order ---------- */
+  .how{
+    margin: 72px 0 24px;
+    padding: 48px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .how::before{
+    content:"";
+    position:absolute; inset:auto -60px -60px auto;
+    width: 260px; height: 260px;
+    background: radial-gradient(circle, rgba(212,165,116,.25), transparent 70%);
+    pointer-events:none;
+  }
+  .how h2{
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(28px, 4vw, 40px);
+    letter-spacing: -0.02em;
+    margin: 0 0 10px;
+  }
+  .how p.sub{
+    color: var(--ink-soft);
+    margin: 0 0 28px;
+  }
+  .steps{
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  }
+  @media (max-width: 720px){ .steps{ grid-template-columns: 1fr } }
+  .step{
+    padding: 20px;
+    background: var(--bg-soft);
+    border-radius: 12px;
+    position: relative;
+  }
+  .step .n{
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 500;
+    font-size: 34px;
+    color: var(--burgundy);
+    line-height: 1;
+  }
+  .step h3{
+    font-family: var(--serif);
+    font-size: 20px;
+    margin: 8px 0 6px;
+    font-weight: 600;
+  }
+  .step p{
+    margin: 0;
+    font-size: 14.5px;
+    color: var(--ink-soft);
+  }
+  .how .cta{
+    margin-top: 28px;
+    display:inline-flex; align-items:center; gap: 10px;
+    background: var(--burgundy);
+    color: #fff;
+    padding: 14px 22px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 15px;
+    box-shadow: 0 10px 22px -8px rgba(160,44,44,.5);
+    transition: transform .15s, box-shadow .15s, background .15s;
+  }
+  .how .cta:hover{ background: var(--burgundy-d); transform: translateY(-1px) }
+
+  /* ---------- footer ---------- */
+  footer.site{
+    margin-top: 64px;
+    padding: 48px 0 36px;
+    border-top: 1px solid var(--line);
+    color: var(--ink-soft);
+  }
+  .foot-grid{
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 40px;
+  }
+  @media (max-width: 720px){ .foot-grid{ grid-template-columns: 1fr; gap: 24px } }
+  .foot h4{
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .2em;
+    color: var(--muted);
+    margin: 0 0 12px;
+  }
+  .foot a.link{
+    display:flex; align-items:center; gap: 10px;
+    padding: 8px 0;
+    color: var(--ink);
+    font-weight: 500;
+    transition: color .15s;
+  }
+  .foot a.link:hover{ color: var(--burgundy) }
+  .foot a.link svg{ width:18px; height:18px; opacity: .85 }
+  .about p{ margin: 0; max-width: 36ch; color: var(--ink-soft) }
+  .about .brand{ margin-bottom: 10px }
+  .copy{
+    margin-top: 36px;
+    font-size: 13px;
+    color: var(--muted);
+    display:flex; justify-content: space-between; gap: 12px;
+    flex-wrap: wrap;
+  }
+  .copy .made{
+    font-style: italic;
+  }
+
+  /* ---------- floating WhatsApp ---------- */
+  .fab{
+    position: fixed;
+    right: 22px; bottom: 22px;
+    z-index: 60;
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    background: var(--green);
+    color: #fff;
+    display:grid; place-items:center;
+    box-shadow: 0 14px 28px -8px rgba(37,211,102,.55), 0 2px 0 rgba(0,0,0,.08);
+    transition: transform .15s, box-shadow .15s, background .15s;
+  }
+  .fab:hover{ background: var(--green-d); transform: translateY(-2px) scale(1.04) }
+  .fab svg{ width: 28px; height: 28px }
+  .fab::after{
+    content:"";
+    position: absolute; inset: 0;
+    border-radius: 50%;
+    border: 2px solid var(--green);
+    animation: pulse 2.2s ease-out infinite;
+  }
+  @keyframes pulse{
+    0%   { transform: scale(1);   opacity: .6 }
+    80%  { transform: scale(1.6); opacity: 0 }
+    100% { transform: scale(1.6); opacity: 0 }
+  }
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .reveal.in{ opacity: 1; transform: none }
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ opacity:1; transform:none; transition:none }
+    .fab::after{ animation:none }
+  }
+
+  /* focus ring */
+  :focus-visible{
+    outline: 2px solid var(--burgundy);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site" id="top">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Hamburgueria Tio Paulinho">
+      <span class="logo" aria-hidden="true"><em>P</em></span>
+      <span>
+        Tio Paulinho
+        <small>Hamburgueria</small>
+      </span>
+    </a>
+    <nav class="menu" aria-label="Navegação">
+      <a href="#burgers">Burgers</a>
+      <a href="#acompanhamentos">Acompanha</a>
+      <a href="#bebidas">Bebidas</a>
+      <a href="#sobremesas">Sobremesas</a>
+      <a class="btn-wpp" href="https://wa.me/5511976117887?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11 11 0 0 0 3.1 16.7L2 22l5.4-1.4A11 11 0 1 0 20.5 3.5Zm-8.5 17a9 9 0 0 1-4.6-1.3l-.3-.2-3.2.9.9-3.1-.2-.3A9 9 0 1 1 12 20.5Zm5.2-6.7c-.3-.2-1.7-.8-2-.9s-.5-.2-.7.2-.8.9-1 1.1-.4.2-.7 0a7.4 7.4 0 0 1-3.6-3.2c-.3-.5.3-.5.8-1.5a.5.5 0 0 0 0-.5c-.1-.2-.7-1.6-.9-2.2s-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4A3.4 3.4 0 0 0 5.4 11a5.9 5.9 0 0 0 1.2 3 13.4 13.4 0 0 0 5.2 4.6c.7.3 1.3.5 1.7.6a4.1 4.1 0 0 0 1.9.1 3.1 3.1 0 0 0 2-1.5 2.5 2.5 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.3Z"/></svg>
+        Pedir agora
+      </a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap">
+    <span class="kicker reveal">Desde o bairro, com carinho</span>
+    <h1 class="reveal">
+      Burger de rua,<br />
+      <em>carinho de família.</em>
+    </h1>
+    <p class="lead reveal">
+      Pão artesanal, carne do dia e molho de casa que rende pedido em dobro.
+      Faça o pedido pelo WhatsApp — o Tio já vai virando a chapa.
+    </p>
+    <div class="stars reveal" aria-label="5 estrelas">★ ★ ★ ★ ★</div>
+    <div class="divider reveal" aria-hidden="true">
+      <svg width="28" height="20" viewBox="0 0 28 20" fill="none" stroke="currentColor" stroke-width="1.4">
+        <path d="M2 10c4 0 4-6 8-6s4 12 8 12 4-6 8-6" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BURGERS ============ -->
+<section class="cat" id="burgers">
+  <div class="wrap">
+    <div class="cat-head reveal">
+      <h2><span class="num">I</span>Burgers</h2>
+      <!-- burger illustration -->
+      <svg class="cat-ill" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <!-- top bun -->
+        <path d="M16 42c0-13 15-22 34-22s34 9 34 22"/>
+        <circle cx="34" cy="32" r="1.6" fill="currentColor" stroke="none"/>
+        <circle cx="48" cy="28" r="1.6" fill="currentColor" stroke="none"/>
+        <circle cx="62" cy="32" r="1.6" fill="currentColor" stroke="none"/>
+        <!-- lettuce -->
+        <path d="M14 48c4-4 8 2 12-2s8 4 12 0 8 4 12 0 8 4 12 0 8 4 12-2 10-2 14 4 14 4"/>
+        <!-- cheese -->
+        <path d="M18 54h64l-6 4H24z"/>
+        <!-- patty -->
+        <path d="M18 58c0 4 12 6 32 6s32-2 32-6"/>
+        <!-- bottom bun -->
+        <path d="M18 64c0 6 12 10 32 10s32-4 32-10"/>
+      </svg>
+    </div>
+
+    <div class="items">
+
+      <article class="item reveal">
+        <div class="row">
+          <span class="name">Clássico do Tio</span>
+          <span class="dots" aria-hidden="true"></span>
+          <span class="price"><small>R$</small> 28</span>
+        </div>
+        <p class="desc">Smash 120g, queijo prato, alface fresquinha, tomate e o molho da casa no pão brioche.</p>
+      </article>
+
+      <article class="item reveal">
+        <div class="row">
+          <span class="name">Paulinho Duplo</span>
+          <span class="dots" aria-hidden="true"></span>
+          <span class="price"><small>R$</small> 38</span>
+        </div>
+        <p class="desc">Duplo smash, queijo cheddar em dobro, bacon crocante e cebola caramelada. Do jeito que o tio gosta.</p>
+        <span class="tag hot">Mais pedido</span>
+      </article>
+
+      <article class="item reveal">
+        <div class="row">
+          <span class="name">Costela do Pátio</span>
+          <span class="dots" aria-hidden="true"></span>
+          <span class="price"><small>R$</small> 42</span>
+        </div>
+        <p class="desc">Costela desfiada 10 horas, queijo brie, geleia de pimenta e rúcula. Defumado com madeira de goiabeira.</p>
+      </article>
+
+      <article class="item reveal">
+        <div class="row">
+          <span class="name">Frango Crispy</span>
+          <span class="dots" aria-hidden="true"></span>
+          <span class="price"><small>R$</small> 32</span>
+        </div>
+        <p class="desc">Coxa desossada marinada no buttermilk, empanada na hora, coleslaw crocante e molho ranch.</p>
+      </article>
+
+      <article class="item reveal">
+        <div class="row">
+          <span class="name">Veggie da Casa</span>
+          <span class="dots" aria-hidden="true"></span>
+          <span class="price"><small>R$</small> 30</span>
+        </div>
+        <p class="desc">Hambúrguer de grão-de-bico e beterraba, queijo muçarela, mix verde e maionese de ervas.</p>
+        <span class="tag new">Novidade</span>
+      </article>
+
+      <article class="item reveal">
+        <div class="row">
+          <span class="name">Sertão</span>
+          <span class="dots" aria-hidden="true"></span>
+          <span class="price"><small>R$</small> 36</span>
+        </div>
+        <p class="desc">Carne bovina, queijo coalho grelhado, cebola roxa em conserva e melaço de cana. Um abraço no Nordeste.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ ACOMPANHAMENTOS ============ -->
+<section class="cat" id="acompanhamentos">
+  <div class="wrap">
+    <div class="cat-head reveal">
+      <h2><span class="num">II</span>Acompanhamentos</h2>
+      <svg class="cat-ill" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <!-- fries cone -->
+        <path d="M30 40h40l-5 42H35z"/>
+        <path d="M30 40h40l-2-10a2 2 0 0 0-2-2H34a2 2 0 0 0-2 2z"/>
+        <path d="M36 30v-8M44 28v-12M52 30v-10M60 28v-14M68 30v-6"/>
+        <path d="M34 34h32"/>
+      </svg>
+    </div>
+
+    <div class="items">
+      <article class="item reveal">
+        <div class="row">
+          <span class="name">Batata Rústica</span>
+          <span class="dots" aria-hidden="true"></span>
+          <span class="price"><small>R$</small> 18</span>
+        </div>
+        <p class="desc">Palha grossa com casca, alecrim e flor de sal. Vai sumir antes do burger.</p>
+      </article>
+
+      <article class="item reveal">
+        <div class="row">
+          <span class="name">Onion Rings</span>
+          <span class="dots" aria-hidden="true"></span>
+          <span class="price"><small>R$</small> 22</span>
+        </div>
+        <p class="desc">Cebola empanada na cerveja, acompanha molho barbecue de goiabada.</p>
+      </article>
+
+      <article class="item reveal">
+        <div class="row">
+          <span class="name">Nuggets Caseiros</span>
+          <span class="dots" aria-hidden="true"></span>
+          <span class="price"><small>R$</small> 24</span>
+        </div>
+        <p class="desc">Oito unidades de frango empanado artesanal, com molho honey mustard.</p>
+      </article>
+
+      <article class="item reveal">
+        <div class="row">
+          <span class="name">Polenta Frita</span>
+          <span class="dots" aria-hidden="true"></span>
+          <span class="price"><small>R$</small> 20</span>
+        </div>
+        <p class="desc">Bastões douradinhos com parmesão ralado na hora e maionese de limão siciliano.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BEBIDAS ============ -->
+<section class="cat" id="bebidas">
+  <div class="wrap">
+    <div class="cat-head reveal">
+      <h2><span class="num">III</span>Bebidas</h2>
+      <svg class="cat-ill" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <!-- cup -->
+        <path d="M32 28h36l-4 54H36z"/>
+        <path d="M30 28h40"/>
+        <!-- straw -->
+        <path d="M52 24v-8l10-4"/>
+        <!-- ice/bubbles -->
+        <circle cx="45" cy="50" r="3"/>
+        <circle cx="55" cy="60" r="2.5"/>
+        <circle cx="48" cy="70" r="2"/>
+      </svg>
+    </div>
+
+    <div class="items">
+      <article class="item reveal">
+        <div class="row">
+          <span class="name">Refri Lata</span>
+          <span class="dots" aria-hidden="true"></span>
+          <span class="price"><small>R$</small> 7</span>
+        </div>
+        <p class="desc">Coca, Guaraná, Sprite ou Fanta. Tudo geladíssimo.</p>
+      </article>
+
+      <article class="item reveal">
+        <div class="row">
+          <span class="name">Suco Natural 500ml</span>
+          <span class="dots" aria-hidden="true"></span>
+          <span class="price"><small>R$</small> 12</span>
+        </div>
+        <p class="desc">Laranja, maracujá, abacaxi com hortelã ou limão suíço. Sem açúcar adicionado.</p>
+      </article>
+
+      <article class="item reveal">
+        <div class="row">
+          <span class="name">Cerveja Long Neck</span>
+          <span class="dots" aria-hidden="true"></span>
+          <span class="price"><small>R$</small> 14</span>
+        </div>
+        <p class="desc">Rótulos selecionados, da pilsen leve à IPA mais encorpada. Pergunte o que tem hoje.</p>
+      </article>
+
+      <article class="item reveal">
+        <div class="row">
+          <span class="name">Água</span>
+          <span class="dots" aria-hidden="true"></span>
+          <span class="price"><small>R$</small> 5</span>
+        </div>
+        <p class="desc">Com ou sem gás, 500ml.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SOBREMESAS ============ -->
+<section class="cat" id="sobremesas">
+  <div class="wrap">
+    <div class="cat-head reveal">
+      <h2><span class="num">IV</span>Sobremesas</h2>
+      <svg class="cat-ill" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <!-- ice cream -->
+        <path d="M34 44c0-9 7-16 16-16s16 7 16 16"/>
+        <path d="M36 44c2 4 6 6 14 6s12-2 14-6"/>
+        <!-- cone -->
+        <path d="M34 44l16 38 16-38"/>
+        <path d="M40 50l10 22M60 50l-10 22"/>
+        <!-- cherry -->
+        <circle cx="50" cy="22" r="4"/>
+        <path d="M50 18v-6"/>
+      </svg>
+    </div>
+
+    <div class="items">
+      <article class="item reveal">
+        <div class="row">
+          <span class="name">Milkshake</span>
+          <span class="dots" aria-hidden="true"></span>
+          <span class="price"><small>R$</small> 18</span>
+        </div>
+        <p class="desc">Ovomaltine, morango ou chocolate belga. 400ml, com chantilly e cereja.</p>
+      </article>
+
+      <article class="item reveal">
+        <div class="row">
+          <span class="name">Brownie com Sorvete</span>
+          <span class="dots" aria-hidden="true"></span>
+          <span class="price"><small>R$</small> 16</span>
+        </div>
+        <p class="desc">Brownie morno, bola de sorvete de creme, calda quente de chocolate meio amargo.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW TO ORDER ============ -->
+<section class="wrap">
+  <div class="how reveal">
+    <h2>Como pedir</h2>
+    <p class="sub">Sem app, sem cadastro — o Tio atende no WhatsApp.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="n">01</div>
+        <h3>Escolha</h3>
+        <p>Monte seu pedido e aperte o botão de WhatsApp aqui no cardápio.</p>
+      </div>
+      <div class="step">
+        <div class="n">02</div>
+        <h3>Converse</h3>
+        <p>A gente confirma tudo, combina o endereço e você manda ver.</p>
+      </div>
+      <div class="step">
+        <div class="n">03</div>
+        <h3>Receba</h3>
+        <p>Moto sai quentinho, embalado com carinho — chega em 30–45 min.</p>
+      </div>
+    </div>
+    <a class="cta" href="https://wa.me/5511976117887?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11 11 0 0 0 3.1 16.7L2 22l5.4-1.4A11 11 0 1 0 20.5 3.5Zm-8.5 17a9 9 0 0 1-4.6-1.3l-.3-.2-3.2.9.9-3.1-.2-.3A9 9 0 1 1 12 20.5Zm5.2-6.7c-.3-.2-1.7-.8-2-.9s-.5-.2-.7.2-.8.9-1 1.1-.4.2-.7 0a7.4 7.4 0 0 1-3.6-3.2c-.3-.5.3-.5.8-1.5a.5.5 0 0 0 0-.5c-.1-.2-.7-1.6-.9-2.2s-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4A3.4 3.4 0 0 0 5.4 11a5.9 5.9 0 0 0 1.2 3 13.4 13.4 0 0 0 5.2 4.6c.7.3 1.3.5 1.7.6a4.1 4.1 0 0 0 1.9.1 3.1 3.1 0 0 0 2-1.5 2.5 2.5 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.3Z"/></svg>
+      Fazer pedido agora
+    </a>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site">
+  <div class="wrap foot-grid foot">
+    <div class="about">
+      <div class="brand">
+        <span class="logo" aria-hidden="true"><em>P</em></span>
+        <span>
+          Tio Paulinho
+          <small>Hamburgueria</small>
+        </span>
+      </div>
+      <p>Um lugar de burger na mão, trilha boa tocando e gente que te chama pelo nome na segunda visita.</p>
+    </div>
+
+    <div>
+      <h4>Pedidos</h4>
+      <a class="link" href="https://wa.me/5511976117887" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11 11 0 0 0 3.1 16.7L2 22l5.4-1.4A11 11 0 1 0 20.5 3.5Zm-8.5 17a9 9 0 0 1-4.6-1.3l-.3-.2-3.2.9.9-3.1-.2-.3A9 9 0 1 1 12 20.5Zm5.2-6.7c-.3-.2-1.7-.8-2-.9s-.5-.2-.7.2-.8.9-1 1.1-.4.2-.7 0a7.4 7.4 0 0 1-3.6-3.2c-.3-.5.3-.5.8-1.5a.5.5 0 0 0 0-.5c-.1-.2-.7-1.6-.9-2.2s-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4A3.4 3.4 0 0 0 5.4 11a5.9 5.9 0 0 0 1.2 3 13.4 13.4 0 0 0 5.2 4.6c.7.3 1.3.5 1.7.6a4.1 4.1 0 0 0 1.9.1 3.1 3.1 0 0 0 2-1.5 2.5 2.5 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.3Z"/></svg>
+        (11) 97611-7887
+      </a>
+      <a class="link" href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+        Ter a Sáb · 18h às 23h
+      </a>
+    </div>
+
+    <div>
+      <h4>Nas redes</h4>
+      <a class="link" href="#" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+        @tiopaulinho (em breve)
+      </a>
+      <a class="link" href="#" aria-label="Facebook">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 22v-8h3l.5-4H13V7.5c0-1.1.3-1.9 2-1.9h2V2.1c-.4 0-1.6-.1-3-.1-3 0-5 1.8-5 5.2V10H6v4h3v8z"/></svg>
+        /tiopaulinho (em breve)
+      </a>
+    </div>
+  </div>
+
+  <div class="wrap copy">
+    <span>© <span id="yr">2026</span> Hamburgueria Tio Paulinho. Todos os sabores reservados.</span>
+    <span class="made">Demo do cardápio — feita com carinho pela Sthe &amp; Claude.</span>
+  </div>
+</footer>
+
+<!-- ============ FLOATING WHATSAPP ============ -->
+<a class="fab" href="https://wa.me/5511976117887?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener" aria-label="Abrir WhatsApp para pedir">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11 11 0 0 0 3.1 16.7L2 22l5.4-1.4A11 11 0 1 0 20.5 3.5Zm-8.5 17a9 9 0 0 1-4.6-1.3l-.3-.2-3.2.9.9-3.1-.2-.3A9 9 0 1 1 12 20.5Zm5.2-6.7c-.3-.2-1.7-.8-2-.9s-.5-.2-.7.2-.8.9-1 1.1-.4.2-.7 0a7.4 7.4 0 0 1-3.6-3.2c-.3-.5.3-.5.8-1.5a.5.5 0 0 0 0-.5c-.1-.2-.7-1.6-.9-2.2s-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4A3.4 3.4 0 0 0 5.4 11a5.9 5.9 0 0 0 1.2 3 13.4 13.4 0 0 0 5.2 4.6c.7.3 1.3.5 1.7.6a4.1 4.1 0 0 0 1.9.1 3.1 3.1 0 0 0 2-1.5 2.5 2.5 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.3Z"/></svg>
+</a>
+
+<script>
+  // year
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  // header shadow/border on scroll
+  const header = document.querySelector("header.site");
+  const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 8);
+  onScroll();
+  document.addEventListener("scroll", onScroll, { passive: true });
+
+  // reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries){
+      if (e.isIntersecting){
+        e.target.classList.add("in");
+        io.unobserve(e.target);
+      }
+    }
+  }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
