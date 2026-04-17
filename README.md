@@ -4,7 +4,7 @@ status: demo-v1
 updated: 2026-04-17
 ---
 
-# Cardápio — Hamburgueria Tio Paulinho
+# Hamburgueria Tio Paulinho — Cardápio
 
 > [!success] Demo do site entregue (v1 — 17/04/2026)
 > Site navegável em `index.html` nesta mesma pasta.
@@ -13,15 +13,16 @@ updated: 2026-04-17
 ## Sobre esta pasta
 
 - `index.html` — site do cardápio (single-file, HTML+CSS+JS embutidos)
-- `Cardápio.md` (este arquivo) — notas do projeto, decisões e próximos passos
-
-> [!info] Observação de filesystem
-> No Windows, "Cardapio" (pasta) e "Cardápio.md" (arquivo) foram normalizados para o mesmo caminho, então a nota acabou morando dentro da própria pasta do site. Tudo bem — funciona como README do projeto.
+- `assets/logo.png` — logo Rocket Burger (1062×956px, fundo transparente, usado no header e footer)
+- `assets/rocket logo 2026.eps` — arquivo original do logo (vetor, para impressão/edição)
+- `assets/logo.pdf` — fonte do logo em PDF
+- `README.md` (este arquivo) — notas do projeto, decisões e próximos passos
 
 ## O que a v1 tem
 
 - Paleta *paper cream + burgundy + mustard*; tipografia Fraunces + Inter via Google Fonts.
 - Ilustrações SVG customizadas (burger, fritas, copo, sorvete) — sem fotos.
+- Logo real referenciado da pasta `assets` (header e footer).
 - Floating WhatsApp com pulse + CTA "Pedir agora" no header.
 - Seção **Como Pedir** (01/02/03) e footer com WhatsApp, horário e placeholders de IG/FB.
 - Mobile-first, reveal-on-scroll, sticky header com blur.
@@ -39,9 +40,9 @@ updated: 2026-04-17
 
 ## Checklist para publicar de verdade
 
+- [x] Logo convertido para `assets/logo.png` (1062×956px, fundo transparente) e aplicado no site
 - [ ] Trocar nomes, descrições e preços pelos reais
 - [ ] Definir handles de Instagram e Facebook (e atualizar footer)
-- [ ] Substituir letra "P" do logo por marca/logo real
 - [ ] Adicionar fotos dos produtos (ou manter os SVGs como identidade visual)
 - [ ] Gerar QR Code para o WhatsApp (imagem no site)
 - [ ] Publicar em domínio (Netlify/Vercel/GitHub Pages) e apontar DNS se tiver

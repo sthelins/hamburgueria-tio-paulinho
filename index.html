@@ -92,14 +92,9 @@
   .brand .logo{
     width: 38px; height: 38px;
     border-radius: 50%;
-    background: radial-gradient(circle at 30% 30%, #C13737, var(--burgundy) 55%, var(--burgundy-d));
-    color: var(--paper);
-    display:grid; place-items:center;
-    font-family: var(--serif);
-    font-style: italic;
-    font-weight: 700;
-    font-size: 22px;
-    box-shadow: inset 0 -4px 8px rgba(0,0,0,.25), 0 2px 0 rgba(0,0,0,.08);
+    object-fit: contain;
+    background: var(--burgundy-d);
+    box-shadow: 0 2px 0 rgba(0,0,0,.08);
   }
   .brand small{
     font-family: var(--sans);
@@ -467,7 +462,7 @@
 <header class="site" id="top">
   <div class="wrap nav">
     <a class="brand" href="#top" aria-label="Hamburgueria Tio Paulinho">
-      <span class="logo" aria-hidden="true"><em>P</em></span>
+      <img class="logo" src="assets/logo.png" alt="" width="38" height="38" aria-hidden="true" />
       <span>
         Tio Paulinho
         <small>Hamburgueria</small>
@@ -778,7 +773,7 @@
   <div class="wrap foot-grid foot">
     <div class="about">
       <div class="brand">
-        <span class="logo" aria-hidden="true"><em>P</em></span>
+        <img class="logo" src="assets/logo.png" alt="" width="38" height="38" aria-hidden="true" />
         <span>
           Tio Paulinho
           <small>Hamburgueria</small>
