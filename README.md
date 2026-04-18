@@ -26,7 +26,7 @@ updated: 2026-04-17
 - Floating WhatsApp com pulse + CTA "Pedir agora" no header.
 - Seção **Como Pedir** (01/02/03) e footer com WhatsApp, horário e placeholders de IG/FB.
 - Mobile-first, reveal-on-scroll, sticky header com blur.
-- Footer assinado "Sthe & Claude" no copyright.
+- Footer assinado por Sthefany no copyright.
 
 ## Itens demo populados (placeholder — trocar pelos reais)
 
@@ -40,7 +40,6 @@ updated: 2026-04-17
 
 ## Checklist para publicar de verdade
 
-- [x] Logo convertido para `assets/logo.png` (1062×956px, fundo transparente) e aplicado no site
 - [ ] Trocar nomes, descrições e preços pelos reais
 - [ ] Definir handles de Instagram e Facebook (e atualizar footer)
 - [ ] Adicionar fotos dos produtos (ou manter os SVGs como identidade visual)
